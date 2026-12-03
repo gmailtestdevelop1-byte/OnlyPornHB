@@ -2,14 +2,432 @@
 <html lang="uk">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>OnlyPornHB — Відеотека 18+</title>
-<style>body{background:#0a0a0a;color:#fff;font-family:system-ui;padding:40px;text-align:center;}a{color:#e11d48;}</style>
+<meta name="description" content="Ексклюзивна преміум відеотека. Твої відео. Твій простір. Дивись, зберігай, насолоджуйся.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0a0a;
+  --bg-elev: #141414;
+  --bg-card: #1a1a1a;
+  --border: rgba(255,255,255,0.08);
+  --text: #f5f5f5;
+  --text-muted: #a0a0a0;
+  --accent: #e11d48;
+  --accent-glow: rgba(225, 29, 72, 0.4);
+  --accent-soft: rgba(225, 29, 72, 0.15);
+  --radius: 16px;
+  --shadow: 0 20px 50px rgba(0,0,0,0.5);
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+.header {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(10,10,10,0.9);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  padding: 14px 20px;
+}
+.header-inner {
+  max-width: 1400px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+}
+.logo {
+  display: flex; align-items: center; gap: 10px;
+  font-weight: 700; font-size: 20px; text-decoration: none; color: var(--text);
+}
+.logo-icon {
+  width: 36px; height: 36px;
+  background: linear-gradient(135deg, var(--accent), #9f1239);
+  border-radius: 10px; display: grid; place-items: center; font-size: 18px;
+  box-shadow: 0 0 20px var(--accent-glow);
+}
+.nav {
+  display: flex; gap: 6px; background: var(--bg-elev); padding: 6px; border-radius: 14px;
+}
+.nav-btn {
+  background: transparent; border: none; color: var(--text-muted);
+  padding: 8px 16px; border-radius: 10px; font-weight: 500; cursor: pointer; transition: var(--transition); font-size: 14px;
+}
+.nav-btn.active, .nav-btn:hover { background: var(--bg-card); color: var(--text); }
+.header-actions { display: flex; align-items: center; gap: 12px; }
+.search-box { position: relative; }
+.search-box input {
+  background: var(--bg-elev); border: 1px solid var(--border); color: var(--text);
+  padding: 10px 16px 10px 40px; border-radius: 12px; width: 200px; font-size: 14px; transition: var(--transition);
+}
+.search-box input:focus { outline: none; border-color: var(--accent); width: 260px; box-shadow: 0 0 0 3px var(--accent-soft); }
+.search-box::before { content: "🔍"; position: absolute; left: 14px; top: 50%; transform: translateY(-50%); opacity: 0.6; }
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent), #be123c); color: white; border: none;
+  padding: 10px 18px; border-radius: 12px; font-weight: 600; cursor: pointer; transition: var(--transition);
+  box-shadow: 0 4px 20px var(--accent-glow);
+}
+.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 8px 30px var(--accent-glow); }
+.hero { max-width: 1400px; margin: 30px auto; padding: 0 20px; }
+.hero-banner {
+  background: linear-gradient(135deg, #1a0a0e 0%, #0a0a0a 50%, #1a0508 100%);
+  border: 1px solid var(--border); border-radius: 24px; padding: 40px; position: relative; overflow: hidden; min-height: 260px;
+  display: flex; align-items: center;
+}
+.hero-banner::before {
+  content: ""; position: absolute; top: -50%; right: -20%; width: 500px; height: 500px;
+  background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%); opacity: 0.5; pointer-events: none;
+}
+.hero-content h1 { font-family: 'Playfair Display', serif; font-size: clamp(28px, 5vw, 46px); font-weight: 700; line-height: 1.1; margin-bottom: 12px; }
+.hero-content h1 span { color: var(--accent); }
+.hero-content p { color: var(--text-muted); font-size: 16px; max-width: 480px; margin-bottom: 24px; }
+.hero-stats { display: flex; gap: 28px; margin-top: 16px; flex-wrap: wrap; }
+.stat-num { font-size: 24px; font-weight: 700; color: var(--accent); }
+.stat-label { font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+.categories {
+  max-width: 1400px; margin: 0 auto 30px; padding: 0 20px;
+  display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none;
+}
+.categories::-webkit-scrollbar { display: none; }
+.cat-chip {
+  background: var(--bg-elev); border: 1px solid var(--border); color: var(--text);
+  padding: 10px 18px; border-radius: 999px; font-size: 14px; font-weight: 500; white-space: nowrap; cursor: pointer; transition: var(--transition);
+}
+.cat-chip:hover, .cat-chip.active { background: var(--accent); border-color: var(--accent); color: white; }
+.main { max-width: 1400px; margin: 0 auto; padding: 0 20px 80px; }
+.section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 12px; }
+.section-header h2 { font-size: 22px; font-weight: 600; }
+.video-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+.video-card {
+  background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden;
+  transition: var(--transition); cursor: pointer; position: relative;
+}
+.video-card:hover { transform: translateY(-6px); border-color: rgba(225,29,72,0.4); box-shadow: var(--shadow), 0 0 30px var(--accent-soft); }
+.thumb { aspect-ratio: 16/9; background: linear-gradient(135deg, #2a0a12, #1a1a1a); position: relative; overflow: hidden; }
+.thumb-placeholder { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 48px; opacity: 0.4; }
+.duration { position: absolute; bottom: 10px; right: 10px; background: rgba(0,0,0,0.85); color: white; padding: 4px 8px; border-radius: 6px; font-size: 12px; font-weight: 600; }
+.badge { position: absolute; top: 10px; left: 10px; background: var(--accent); color: white; padding: 4px 10px; border-radius: 6px; font-size: 11px; font-weight: 700; text-transform: uppercase; }
+.fav-btn {
+  position: absolute; top: 10px; right: 10px; background: rgba(0,0,0,0.6); border: none; color: white;
+  width: 32px; height: 32px; border-radius: 50%; cursor: pointer; font-size: 16px; transition: var(--transition);
+}
+.fav-btn.active { color: var(--accent); background: rgba(225,29,72,0.3); }
+.card-info { padding: 14px 16px 16px; }
+.card-title { font-weight: 600; font-size: 15px; margin-bottom: 6px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.card-meta { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-muted); }
+.empty-state { text-align: center; padding: 80px 20px; background: var(--bg-elev); border: 1px dashed var(--border); border-radius: 24px; }
+.empty-state h3 { margin-bottom: 8px; }
+.empty-state p { color: var(--text-muted); margin-bottom: 20px; }
+.footer { border-top: 1px solid var(--border); padding: 30px 20px; text-align: center; color: var(--text-muted); font-size: 13px; }
+.footer span { color: var(--accent); }
+.player-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.85); backdrop-filter: blur(10px);
+  display: none; align-items: center; justify-content: center; z-index: 300; padding: 20px;
+}
+.player-overlay.active { display: flex; }
+.player-box {
+  background: #000; border-radius: 16px; overflow: hidden; width: 100%; max-width: 960px;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.8); position: relative;
+}
+.player-box video { width: 100%; height: auto; max-height: 80vh; display: block; background: #000; }
+.player-close {
+  position: absolute; top: 12px; right: 12px; background: rgba(0,0,0,0.7); color: white; border: none;
+  width: 36px; height: 36px; border-radius: 50%; font-size: 20px; cursor: pointer; z-index: 10;
+}
+.player-info { padding: 16px 20px; background: var(--bg-elev); }
+.player-info h3 { margin-bottom: 6px; }
+.modal-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.7); backdrop-filter: blur(8px);
+  display: none; align-items: center; justify-content: center; z-index: 200;
+}
+.modal-overlay.active { display: flex; }
+.modal { background: var(--bg-elev); border: 1px solid var(--border); border-radius: 20px; padding: 28px; width: 90%; max-width: 420px; }
+.modal h3 { margin-bottom: 16px; }
+.modal input { width: 100%; background: var(--bg); border: 1px solid var(--border); color: var(--text); padding: 12px 14px; border-radius: 10px; margin-bottom: 12px; font-family: inherit; }
+.modal-actions { display: flex; gap: 10px; justify-content: flex-end; }
+.btn-secondary { background: transparent; border: 1px solid var(--border); color: var(--text); padding: 10px 16px; border-radius: 10px; cursor: pointer; }
+@media (max-width: 768px) {
+  .header-inner { justify-content: center; }
+  .nav { order: 3; width: 100%; justify-content: center; margin-top: 8px; }
+  .search-box input { width: 140px; }
+  .search-box input:focus { width: 180px; }
+  .hero-banner { padding: 24px; }
+  .video-grid { grid-template-columns: 1fr; }
+}
+</style>
 </head>
 <body>
-<h1>OnlyPornHB — Преміум Відеотека</h1>
-<p>Сайт готовий. Повна версія з плеєром і функціями завантажується зараз.</p>
-<p><a href="https://gmailtestdevelop1-byte.github.io/OnlyPornHB/">Відкрити сайт</a></p>
-<p>Для повної версії з відеоплеєром завантаж файл index.html з артефактів.</p>
+<header class="header">
+  <div class="header-inner">
+    <a href="#" class="logo" onclick="showAll(); return false;">
+      <div class="logo-icon">🔞</div>
+      OnlyPornHB
+    </a>
+    <nav class="nav">
+      <button class="nav-btn active" data-view="all">Відео</button>
+      <button class="nav-btn" data-view="catalog">Каталог</button>
+      <button class="nav-btn" data-view="favorites">Улюблене</button>
+      <button class="nav-btn" data-view="cabinet">Кабінет</button>
+    </nav>
+    <div class="header-actions">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Пошук відео..." oninput="filterVideos()">
+      </div>
+      <button class="btn-primary" onclick="openAddModal()">+ Додати</button>
+    </div>
+  </div>
+</header>
+<section class="hero">
+  <div class="hero-banner">
+    <div class="hero-content">
+      <h1>Твій <span>приватний</span><br>відеопростір</h1>
+      <p>Ексклюзивний контент, преміум якість, повна приватність. Дивись прямо зараз — клікни на будь-яке відео.</p>
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="stat-num" id="videoCount">0</div>
+          <div class="stat-label">відео</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">4K</div>
+          <div class="stat-label">якість</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num" id="favCount">0</div>
+          <div class="stat-label">улюблених</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="categories" id="categories">
+  <button class="cat-chip active" data-cat="all">Усі</button>
+  <button class="cat-chip" data-cat="Ексклюзив">Ексклюзив</button>
+  <button class="cat-chip" data-cat="Аматор">Аматор</button>
+  <button class="cat-chip" data-cat="Українське">Українське</button>
+  <button class="cat-chip" data-cat="Нове">Нове</button>
+</div>
+<main class="main">
+  <div class="section-header">
+    <h2 id="sectionTitle">Нове</h2>
+  </div>
+  <div class="video-grid" id="videoGrid"></div>
+  <div class="empty-state" id="emptyState" style="display:none;">
+    <div style="font-size: 64px; margin-bottom: 16px; opacity: 0.4;">🎬</div>
+    <h3>Нічого не знайдено</h3>
+    <p>Спробуй інший запит або додай нове відео</p>
+    <button class="btn-primary" onclick="openAddModal()">Додати відео</button>
+  </div>
+</main>
+<footer class="footer">
+  © 2026 <span>OnlyPornHB</span> · Відеопростір для дорослих · 18+ · <a href="https://t.me/onlyprivatick" style="color:var(--accent);text-decoration:none;">Telegram</a>
+</footer>
+<div class="player-overlay" id="playerModal">
+  <div class="player-box">
+    <button class="player-close" onclick="closePlayer()">×</button>
+    <video id="videoPlayer" controls playsinline></video>
+    <div class="player-info">
+      <h3 id="playerTitle"></h3>
+      <p id="playerMeta" style="color:var(--text-muted); font-size:14px;"></p>
+    </div>
+  </div>
+</div>
+<div class="modal-overlay" id="addModal">
+  <div class="modal">
+    <h3>Додати відео</h3>
+    <input type="text" id="addTitle" placeholder="Назва">
+    <input type="text" id="addDuration" placeholder="Тривалість (12:34)">
+    <input type="text" id="addCategory" placeholder="Категорія">
+    <input type="text" id="addUrl" placeholder="Посилання на відео (mp4)">
+    <div class="modal-actions">
+      <button class="btn-secondary" onclick="closeAddModal()">Скасувати</button>
+      <button class="btn-primary" onclick="addVideo()">Додати</button>
+    </div>
+  </div>
+</div>
+<script>
+const SAMPLE_VIDEOS = [
+  {
+    id: 1,
+    title: "Ексклюзивний приват · Нічна сесія",
+    duration: "10:00",
+    category: "Ексклюзив",
+    views: "1.2K",
+    badge: "NEW",
+    url: "https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/360/Big_Buck_Bunny_360_10s_1MB.mp4"
+  },
+  {
+    id: 2,
+    title: "Аматорське · Реальне задоволення",
+    duration: "0:10",
+    category: "Аматор",
+    views: "856",
+    badge: "",
+    url: "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
+  },
+  {
+    id: 3,
+    title: "Українська дівчина · 4K стиль",
+    duration: "0:30",
+    category: "Українське",
+    views: "2.4K",
+    badge: "HOT",
+    url: "https://www.w3schools.com/html/mov_bbb.mp4"
+  },
+  {
+    id: 4,
+    title: "Повний контроль · Deep & Slow",
+    duration: "0:15",
+    category: "Ексклюзив",
+    views: "3.1K",
+    badge: "",
+    url: "https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/720/Big_Buck_Bunny_720_10s_1MB.mp4"
+  },
+  {
+    id: 5,
+    title: "Ранковий ритуал",
+    duration: "0:10",
+    category: "Аматор",
+    views: "421",
+    badge: "NEW",
+    url: "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
+  },
+  {
+    id: 6,
+    title: "Приватна зйомка · Тільки для тебе",
+    duration: "0:20",
+    category: "Ексклюзив",
+    views: "5.7K",
+    badge: "VIP",
+    url: "https://www.w3schools.com/html/mov_bbb.mp4"
+  }
+];
+let videos = JSON.parse(localStorage.getItem('onlypornhb_videos')) || SAMPLE_VIDEOS;
+let favorites = JSON.parse(localStorage.getItem('onlypornhb_favs')) || [];
+let currentView = 'all';
+let currentCat = 'all';
+let searchQuery = '';
+function saveData() {
+  localStorage.setItem('onlypornhb_videos', JSON.stringify(videos));
+  localStorage.setItem('onlypornhb_favs', JSON.stringify(favorites));
+}
+function render() {
+  const grid = document.getElementById('videoGrid');
+  const empty = document.getElementById('emptyState');
+  let list = videos.filter(v => {
+    if (currentView === 'favorites') return favorites.includes(v.id);
+    if (currentCat !== 'all' && v.category !== currentCat) return false;
+    if (searchQuery && !v.title.toLowerCase().includes(searchQuery.toLowerCase()) && !v.category.toLowerCase().includes(searchQuery.toLowerCase())) return false;
+    return true;
+  });
+  document.getElementById('videoCount').textContent = videos.length;
+  document.getElementById('favCount').textContent = favorites.length;
+  document.getElementById('sectionTitle').textContent = currentView === 'favorites' ? 'Улюблене' : (currentCat === 'all' ? 'Нове' : currentCat);
+  if (list.length === 0) {
+    grid.style.display = 'none';
+    empty.style.display = 'block';
+    return;
+  }
+  empty.style.display = 'none';
+  grid.style.display = 'grid';
+  grid.innerHTML = list.map(v => `
+    <article class="video-card" onclick="playVideo(${v.id})">
+      <div class="thumb">
+        <div class="thumb-placeholder">▶</div>
+        ${v.badge ? `<span class="badge">${v.badge}</span>` : ''}
+        <span class="duration">${v.duration}</span>
+        <button class="fav-btn ${favorites.includes(v.id) ? 'active' : ''}" onclick="event.stopPropagation(); toggleFav(${v.id})">${favorites.includes(v.id) ? '❤️' : '🤍'}</button>
+      </div>
+      <div class="card-info">
+        <div class="card-title">${v.title}</div>
+        <div class="card-meta">
+          <span>${v.category}</span>
+          <span>👁 ${v.views}</span>
+        </div>
+      </div>
+    </article>
+  `).join('');
+}
+function playVideo(id) {
+  const v = videos.find(x => x.id === id);
+  if (!v || !v.url) { alert('Немає посилання на відео'); return; }
+  const player = document.getElementById('videoPlayer');
+  player.src = v.url;
+  document.getElementById('playerTitle').textContent = v.title;
+  document.getElementById('playerMeta').textContent = `${v.category} · ${v.duration} · ${v.views} переглядів`;
+  document.getElementById('playerModal').classList.add('active');
+  player.play().catch(() => {});
+}
+function closePlayer() {
+  const player = document.getElementById('videoPlayer');
+  player.pause();
+  player.src = '';
+  document.getElementById('playerModal').classList.remove('active');
+}
+function toggleFav(id) {
+  if (favorites.includes(id)) favorites = favorites.filter(x => x !== id);
+  else favorites.push(id);
+  saveData();
+  render();
+}
+function filterVideos() {
+  searchQuery = document.getElementById('searchInput').value;
+  render();
+}
+function openAddModal() { document.getElementById('addModal').classList.add('active'); }
+function closeAddModal() { document.getElementById('addModal').classList.remove('active'); }
+function addVideo() {
+  const title = document.getElementById('addTitle').value.trim() || 'Без назви';
+  const duration = document.getElementById('addDuration').value.trim() || '00:00';
+  const category = document.getElementById('addCategory').value.trim() || 'Загальне';
+  const url = document.getElementById('addUrl').value.trim();
+  const newId = Math.max(0, ...videos.map(v => v.id)) + 1;
+  videos.unshift({ id: newId, title, duration, category, views: '0', badge: 'NEW', url });
+  saveData();
+  closeAddModal();
+  ['addTitle','addDuration','addCategory','addUrl'].forEach(id => document.getElementById(id).value = '');
+  render();
+}
+function showAll() {
+  currentView = 'all';
+  currentCat = 'all';
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.querySelector('.nav-btn[data-view="all"]').classList.add('active');
+  document.querySelectorAll('.cat-chip').forEach(c => c.classList.remove('active'));
+  document.querySelector('.cat-chip[data-cat="all"]').classList.add('active');
+  render();
+}
+document.querySelectorAll('.cat-chip').forEach(chip => {
+  chip.addEventListener('click', () => {
+    document.querySelectorAll('.cat-chip').forEach(c => c.classList.remove('active'));
+    chip.classList.add('active');
+    currentCat = chip.dataset.cat;
+    currentView = 'all';
+    render();
+  });
+});
+document.querySelectorAll('.nav-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentView = btn.dataset.view;
+    if (currentView !== 'all') currentCat = 'all';
+    render();
+  });
+});
+document.getElementById('playerModal').addEventListener('click', e => {
+  if (e.target.id === 'playerModal') closePlayer();
+});
+document.getElementById('addModal').addEventListener('click', e => {
+  if (e.target.id === 'addModal') closeAddModal();
+});
+document.addEventListener('DOMContentLoaded', render);
+</script>
 </body>
 </html>
